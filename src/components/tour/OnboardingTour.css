@@ -67,8 +67,8 @@
   position: fixed;
   z-index: 10000000;
   width: min(370px, calc(100vw - 24px));
-  max-height: min(420px, calc(100dvh - 24px));
-  max-height: min(420px, calc(100vh - 24px));
+  max-height: min(420px, calc(100dvh - 80px));
+  max-height: min(420px, calc(100vh - 80px));
   background: #FFFFFF;
   border-radius: 18px;
   padding: 14px 16px 10px;
@@ -383,44 +383,6 @@
   background: #F8FAFC;
 }
 
-/* 8. Floating Tour Trigger Button on Home Page */
-.tour-floating-trigger {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 80;
-  background: #FFFFFF;
-  color: #0F766E;
-  border: 2px solid #5EEAD4;
-  border-radius: 9999px;
-  padding: 9px 16px;
-  font-size: 0.84rem;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  box-shadow: 0 8px 22px -4px rgba(15, 118, 110, 0.25), 0 0 0 1px rgba(0,0,0,0.05);
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-  animation: tour-float-bob 3s ease-in-out infinite;
-}
-
-.tour-floating-trigger:hover {
-  background: #F0FDFA;
-  border-color: #20B8AA;
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 12px 24px -4px rgba(15, 118, 110, 0.32);
-}
-
-@keyframes tour-float-bob {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
 /* ==========================================================================
    9. MOBILE RESPONSIVE ADAPTATION (Screen width <= 768px, e.g. 320px–430px)
    Compact Smart Placement, Clear Vision of Highlighted Target
@@ -429,8 +391,8 @@
   .tour-modal-card {
     width: min(340px, calc(100vw - 20px)) !important;
     max-width: calc(100vw - 20px) !important;
-    max-height: min(48dvh, 320px) !important;
-    max-height: min(48vh, 320px) !important;
+    max-height: min(44dvh, calc(100dvh - 84px)) !important;
+    max-height: min(44vh, calc(100vh - 84px)) !important;
     border-radius: 16px !important;
     padding: 12px 13px 8px !important;
     box-shadow: 
@@ -519,13 +481,6 @@
     min-height: 22px;
     padding: 2px 4px;
   }
-
-  .tour-floating-trigger {
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    right: 14px;
-    padding: 7px 12px;
-    font-size: 0.76rem;
-  }
 }
 
 /* Extra small devices (<= 360px, e.g. iPhone SE, Galaxy S) */
@@ -564,8 +519,11 @@ body:has(.tour-overlay-container) #netlify-badge,
 body:has(.tour-overlay-container) .netlify-badge,
 body:has(.tour-overlay-container) [class*="netlify-badge"],
 body:has(.tour-overlay-container) [id*="netlify-badge"],
+body:has(.tour-overlay-container) [data-netlify-badge],
 body:has(.tour-overlay-container) a[href*="netlify.com"],
-body:has(.tour-overlay-container) iframe[src*="netlify"] {
+body:has(.tour-overlay-container) iframe[src*="netlify"],
+body:has(.tour-overlay-container) netlify-drawer,
+body:has(.tour-overlay-container) #netlify-drawer {
   z-index: 1 !important;
   opacity: 0 !important;
   pointer-events: none !important;

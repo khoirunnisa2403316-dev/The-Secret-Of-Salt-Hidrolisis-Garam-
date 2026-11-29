@@ -97,8 +97,8 @@ export default function Navbar({ onStartClick }) {
 
   return (
     <>
-      {/* 1. Mobile Top Bar (Visible only on screens < 1024px) */}
-      <div className="sidebar-mobile-bar" id="mobile-top-bar">
+      {/* 1. Top Header Navbar (Active across desktop & mobile) */}
+      <header className="sidebar-mobile-bar" id="mobile-top-bar">
         <a href="#beranda" className="mobile-bar-brand" onClick={(e) => handleNavClick(e, '#beranda')}>
           <div className="mobile-bar-logo">
             <svg
@@ -123,21 +123,40 @@ export default function Navbar({ onStartClick }) {
               />
             </svg>
           </div>
-          <span className="mobile-bar-title">The Secret of Salt</span>
+          <div className="mobile-bar-title-group">
+            <span className="mobile-bar-title">The Secret of Salt</span>
+            <span className="mobile-bar-badge">XI • Fase F</span>
+          </div>
         </a>
 
-        <button
-          type="button"
-          className="mobile-bar-hamburger"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label={mobileMenuOpen ? 'Tutup menu samping' : 'Buka menu samping'}
-          aria-expanded={mobileMenuOpen}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+        {/* Right Navigation Elements: Tur Fitur + Mobile Hamburger */}
+        <div className="mobile-bar-actions">
+          {/* Tombol Tur Fitur (Header Normal Element, Not Floating) */}
+          <button
+            type="button"
+            className="header-tour-btn"
+            onClick={() => startOnboardingTour()}
+            aria-label="Buka Tur Panduan Fitur Interaktif"
+            title="Buka panduan interaktif memahami seluruh fitur website"
+          >
+            <span className="tour-trigger-icon" aria-hidden="true">?</span>
+            <span className="tour-trigger-label">Tur Fitur</span>
+          </button>
+
+          {/* Hamburger Menu Button (Drawer trigger on mobile) */}
+          <button
+            type="button"
+            className="mobile-bar-hamburger"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Tutup menu samping' : 'Buka menu samping'}
+            aria-expanded={mobileMenuOpen}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </header>
 
       {/* 2. Mobile Backdrop Overlay */}
       {mobileMenuOpen && (

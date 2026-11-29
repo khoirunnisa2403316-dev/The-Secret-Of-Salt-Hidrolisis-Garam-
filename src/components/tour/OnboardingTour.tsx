@@ -92,12 +92,15 @@ export default function OnboardingTour() {
         : currentStep.target;
 
     const targetEl = document.querySelector(targetSelector);
+    const bottomSafeClearance = isMobile ? 68 : 58;
+
     if (!targetEl) {
       setSpotlightRect(null);
       const modalW = isMobile ? Math.min(340, window.innerWidth - 24) : 380;
       const modalH = isMobile ? 260 : 300;
+      const maxTop = Math.max(12, window.innerHeight - modalH - bottomSafeClearance);
       setModalPosition({
-        top: Math.max(16, (window.innerHeight - modalH) / 2),
+        top: Math.max(16, Math.min((window.innerHeight - modalH) / 2, maxTop)),
         left: Math.max(12, (window.innerWidth - modalW) / 2),
       });
       return;
@@ -108,8 +111,9 @@ export default function OnboardingTour() {
       setSpotlightRect(null);
       const modalW = isMobile ? Math.min(340, window.innerWidth - 24) : 380;
       const modalH = isMobile ? 260 : 300;
+      const maxTop = Math.max(12, window.innerHeight - modalH - bottomSafeClearance);
       setModalPosition({
-        top: Math.max(16, (window.innerHeight - modalH) / 2),
+        top: Math.max(16, Math.min((window.innerHeight - modalH) / 2, maxTop)),
         left: Math.max(12, (window.innerWidth - modalW) / 2),
       });
       return;
@@ -135,9 +139,9 @@ export default function OnboardingTour() {
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
 
-    // Available vertical clearances
+    // Available vertical clearances (with safe zone for floating badge at bottom-right)
     const spaceAbove = spotTop - 12;
-    const spaceBelow = viewportHeight - (spotTop + spotHeight + 12);
+    const spaceBelow = viewportHeight - (spotTop + spotHeight + 12) - bottomSafeClearance;
 
     let idealTop: number;
 
@@ -148,7 +152,9 @@ export default function OnboardingTour() {
       } else if (spaceAbove >= modalHeight) {
         idealTop = spotTop - modalHeight - 10;
       } else {
-        idealTop = spaceBelow >= spaceAbove ? viewportHeight - modalHeight - 12 : 12;
+        idealTop = spaceBelow >= spaceAbove 
+          ? viewportHeight - modalHeight - bottomSafeClearance 
+          : 12;
       }
     } else if (currentStep.preferredPosition === 'top') {
       if (spaceAbove >= modalHeight) {
@@ -156,7 +162,9 @@ export default function OnboardingTour() {
       } else if (spaceBelow >= modalHeight) {
         idealTop = spotTop + spotHeight + 10;
       } else {
-        idealTop = spaceAbove >= spaceBelow ? 12 : viewportHeight - modalHeight - 12;
+        idealTop = spaceAbove >= spaceBelow 
+          ? 12 
+          : viewportHeight - modalHeight - bottomSafeClearance;
       }
     } else {
       // Default: below if space permits, otherwise above
@@ -165,7 +173,9 @@ export default function OnboardingTour() {
       } else if (spaceAbove >= modalHeight) {
         idealTop = spotTop - modalHeight - 10;
       } else {
-        idealTop = spaceBelow >= spaceAbove ? viewportHeight - modalHeight - 12 : 12;
+        idealTop = spaceBelow >= spaceAbove 
+          ? viewportHeight - modalHeight - bottomSafeClearance 
+          : 12;
       }
     }
 
@@ -180,12 +190,14 @@ export default function OnboardingTour() {
         const spaceRight = viewportWidth - (spotLeft + spotWidth + 16);
         const spaceLeft = spotLeft - 16;
         if (spaceRight >= modalWidth) {
-          idealTop = Math.max(12, Math.min(spotTop, viewportHeight - modalHeight - 12));
+          idealTop = Math.max(12, Math.min(spotTop, viewportHeight - modalHeight - bottomSafeClearance));
         } else if (spaceLeft >= modalWidth) {
-          idealTop = Math.max(12, Math.min(spotTop, viewportHeight - modalHeight - 12));
+          idealTop = Math.max(12, Math.min(spotTop, viewportHeight - modalHeight - bottomSafeClearance));
         }
       } else {
-        idealTop = spaceBelow >= spaceAbove ? viewportHeight - modalHeight - 10 : 10;
+        idealTop = spaceBelow >= spaceAbove 
+          ? viewportHeight - modalHeight - bottomSafeClearance 
+          : 10;
       }
     }
 
@@ -198,7 +210,8 @@ export default function OnboardingTour() {
       clampedLeft = Math.max(16, Math.min(idealLeft, viewportWidth - modalWidth - 16));
     }
 
-    const clampedTop = Math.max(10, Math.min(idealTop, viewportHeight - modalHeight - 10));
+    const maxTop = Math.max(10, viewportHeight - modalHeight - bottomSafeClearance);
+    const clampedTop = Math.max(10, Math.min(idealTop, maxTop));
 
     setModalPosition({
       top: clampedTop,
@@ -295,24 +308,7 @@ export default function OnboardingTour() {
 
   return (
     <>
-      {/* Standalone Floating Trigger Pill on Home */}
-      {!isOpen && (
-        <button
-          type="button"
-          onClick={() => {
-            setCurrentStepIndex(0);
-            setIsOpen(true);
-          }}
-          className="tour-floating-trigger"
-          aria-label="Buka Tur Panduan Fitur Interaktif"
-          title="Buka panduan interaktif memahami seluruh fitur website"
-        >
-          <span style={{ fontSize: '1.15rem' }}>🧭</span>
-          <span>Tur Fitur</span>
-        </button>
-      )}
-
-      {/* Main Tour Overlay */}
+      {/* Main Tour Overlay (Triggered from Top Header / Navbar) */}
       {isOpen && currentStep && (
         <div
           className="tour-overlay-container"
