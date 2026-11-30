@@ -93,12 +93,73 @@
   white-space: nowrap;
 }
 
-/* Actions in Header (Tur Fitur + Hamburger) */
+/* Actions in Header (SearchBar + Tur Fitur + Hamburger) */
 .mobile-bar-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-shrink: 0;
+  min-width: 0;
+}
+
+/* Header Search Bar Wrapper (Sejajar di sebelah kiri Tur Fitur) */
+.header-search-wrap {
+  position: relative;
+  width: min(320px, 30vw);
+  display: flex;
+  align-items: center;
+  flex-shrink: 1;
+}
+
+.header-search-wrap .search-bar-root {
+  margin: 0;
+  width: 100%;
+}
+
+.header-search-wrap .search-input-wrapper {
+  padding: 0.38rem 0.85rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--color-border, #E2E8F0);
+  box-shadow: 0 1px 4px rgba(36, 59, 100, 0.04);
+  gap: 0.5rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header-search-wrap .search-input-wrapper:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 2px 8px rgba(36, 59, 100, 0.08);
+}
+
+.header-search-wrap .search-input-wrapper:focus-within {
+  border-color: var(--color-fresh-teal, #20B8AA);
+  box-shadow: 0 0 0 3px rgba(32, 184, 170, 0.16);
+}
+
+.header-search-wrap .search-input-field {
+  font-size: 0.84rem;
+  color: var(--color-deep-navy, #243B64);
+}
+
+.header-search-wrap .search-magnifier-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.header-search-wrap .search-shortcut-badge {
+  min-width: 22px;
+  height: 22px;
+  font-size: 0.76rem;
+  padding: 0 5px;
+  border-radius: 6px;
+}
+
+.header-search-wrap .search-dropdown-menu {
+  right: 0;
+  left: auto;
+  width: min(380px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  z-index: 150;
 }
 
 /* Tur Fitur Normal Header Button */
@@ -194,6 +255,47 @@
 }
 
 @media (max-width: 768px) {
+  .sidebar-mobile-bar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .mobile-bar-brand {
+    margin-right: 4px;
+  }
+
+  .mobile-bar-title {
+    font-size: 0.95rem;
+    max-width: 140px;
+  }
+
+  .mobile-bar-actions {
+    gap: 8px;
+  }
+
+  .header-search-wrap {
+    width: min(165px, 38vw);
+  }
+
+  .header-search-wrap .search-input-wrapper {
+    padding: 0.32rem 0.6rem;
+    gap: 0.4rem;
+  }
+
+  .header-search-wrap .search-input-field {
+    font-size: 0.78rem;
+  }
+
+  .header-search-wrap .search-shortcut-badge {
+    display: none;
+  }
+
+  .header-search-wrap .search-clear-btn {
+    width: 18px;
+    height: 18px;
+    font-size: 0.65rem;
+  }
+
   .header-tour-btn {
     padding: 5px 10px 5px 6px;
     gap: 6px;
@@ -211,34 +313,60 @@
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .sidebar-mobile-bar {
-    padding: 0 10px;
-    height: 56px;
+    padding: 0 8px;
+    height: 58px;
     gap: 6px;
   }
+
   .mobile-bar-logo {
     width: 30px;
     height: 30px;
   }
+
   .mobile-bar-title {
     font-size: 0.88rem;
+    max-width: 100px;
   }
+
   .mobile-bar-actions {
     gap: 6px;
   }
+
+  .header-search-wrap {
+    width: min(130px, 33vw);
+  }
+
+  .header-search-wrap .search-input-wrapper {
+    padding: 0.28rem 0.45rem;
+    gap: 0.3rem;
+  }
+
+  .header-search-wrap .search-input-field {
+    font-size: 0.75rem;
+  }
+
+  .header-search-wrap .search-magnifier-icon {
+    width: 14px;
+    height: 14px;
+  }
+
   .header-tour-btn {
     padding: 4px 7px 4px 5px;
     gap: 4px;
   }
+
   .header-tour-btn .tour-trigger-label {
     font-size: 0.7rem;
   }
+
   .mobile-bar-hamburger {
     width: 34px;
     height: 34px;
     padding: 5px;
   }
+
   .mobile-bar-hamburger span {
     width: 16px;
   }

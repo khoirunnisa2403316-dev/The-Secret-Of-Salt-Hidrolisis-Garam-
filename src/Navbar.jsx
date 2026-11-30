@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from './context/useAuth';
 import { useFocusTrap } from './hooks/useFocusTrap';
 import { startOnboardingTour } from './components/tour/tourSteps';
+import SearchBar from './components/search/SearchBar';
 import './Navbar.css';
 
 /**
@@ -129,9 +130,14 @@ export default function Navbar({ onStartClick }) {
           </div>
         </a>
 
-        {/* Right Navigation Elements: Tur Fitur + Mobile Hamburger */}
+        {/* Right Navigation Elements: SearchBar + Tur Fitur + Mobile Hamburger */}
         <div className="mobile-bar-actions">
-          {/* Tombol Tur Fitur (Header Normal Element, Not Floating) */}
+          {/* Kolom Pencarian Cepat di Header (Sejajar di Sebelah Kiri Tur Fitur) */}
+          <div className="header-search-wrap" id="pencarian-materi">
+            <SearchBar />
+          </div>
+
+          {/* Tombol Tur Fitur (Tetap Paling Kanan, Sejajar Horizontal) */}
           <button
             type="button"
             className="header-tour-btn"
