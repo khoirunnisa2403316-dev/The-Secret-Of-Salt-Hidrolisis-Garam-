@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect, useCallback, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { searchContent } from './searchData';
 import './SearchBar.css';
 
@@ -6,19 +7,111 @@ export default function SearchBar() {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [dropdownStyle, setDropdownStyle] = useState({
+    position: 'fixed',
+    top: '0px',
+    left: '0px',
+    width: '360px',
+    maxHeight: '400px',
+    zIndex: 999999,
+    visibility: 'hidden',
+  });
 
   const containerRef = useRef(null);
   const inputRef = useRef(null);
+  const dropdownRef = useRef(null);
 
   // Compute search results directly using useMemo
   const results = useMemo(() => {
     return query.trim().length > 0 ? searchContent(query) : [];
   }, [query]);
 
+  // Dynamically calculate dropdown position directly beneath the search input
+  const updateDropdownPosition = useCallback(() => {
+    if (!inputRef.current) return;
+    const rect = inputRef.current.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const isMobile = vw <= 768;
+
+    // If search bar is scrolled completely out of view, don't display offscreen
+    if (rect.bottom < 0 || rect.top > vh) {
+      return;
+    }
+
+    // Sit directly below the search bar
+    const top = Math.round(rect.bottom + 8);
+
+    // Margins from screen edges (at least 12px on mobile)
+    const minMargin = isMobile ? (vw <= 380 ? 8 : 12) : 16;
+    const maxAvailableWidth = Math.max(260, vw - minMargin * 2);
+
+    // Dropdown width adapts to available viewport space
+    const desiredWidth = isMobile ? Math.min(420, maxAvailableWidth) : 400;
+    const width = Math.min(desiredWidth, maxAvailableWidth);
+
+    let left;
+    if (!isMobile) {
+      // On desktop: align right edge of dropdown with right edge of search container
+      const anchorRight = containerRef.current
+        ? containerRef.current.getBoundingClientRect().right
+        : rect.right;
+      const idealLeft = anchorRight - width;
+      left = Math.max(minMargin, Math.min(idealLeft, vw - width - minMargin));
+    } else {
+      // On mobile: align directly below the search bar, center if space permits,
+      // and strictly clamp within [minMargin, vw - width - minMargin]
+      const searchCenter = rect.left + rect.width / 2;
+      const idealLeft = searchCenter - width / 2;
+      left = Math.max(minMargin, Math.min(idealLeft, vw - width - minMargin));
+    }
+
+    const bottomMargin = isMobile ? 12 : 24;
+    const maxHeight = Math.max(220, Math.min(460, vh - top - bottomMargin));
+
+    setDropdownStyle({
+      position: 'fixed',
+      top: `${top}px`,
+      left: `${Math.round(left)}px`,
+      width: `${Math.round(width)}px`,
+      maxHeight: `${Math.round(maxHeight)}px`,
+      zIndex: 999999,
+      visibility: 'visible',
+    });
+  }, []);
+
+  // Update position synchronously before paint when opened or query changes
+  useLayoutEffect(() => {
+    if (isOpen) {
+      updateDropdownPosition();
+    }
+  }, [isOpen, query, updateDropdownPosition]);
+
+  // Keep dropdown anchored during scroll and resize
+  useEffect(() => {
+    if (!isOpen) return;
+
+    let rafId = null;
+    const handleScrollOrResize = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        updateDropdownPosition();
+      });
+    };
+
+    window.addEventListener('scroll', handleScrollOrResize, { passive: true, capture: true });
+    window.addEventListener('resize', handleScrollOrResize, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScrollOrResize, { capture: true });
+      window.removeEventListener('resize', handleScrollOrResize);
+    };
+  }, [isOpen, updateDropdownPosition]);
+
   // Global keyboard shortcut: "/" to focus search, "Escape" to close
   useEffect(() => {
     const handleGlobalKeyDown = (e) => {
-      // Don't trigger "/" if user is already typing in an input, textarea, or contentEditable element
       const activeEl = document.activeElement;
       const isInputFocused =
         activeEl &&
@@ -44,16 +137,24 @@ export default function SearchBar() {
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
   }, [isOpen, query]);
 
-  // Handle clicking outside to dismiss dropdown
+  // Handle clicking outside both container and portal dropdown to dismiss
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target) &&
+        (!dropdownRef.current || !dropdownRef.current.contains(e.target))
+      ) {
         setIsOpen(false);
       }
     };
 
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside, { passive: true });
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
   }, []);
 
   // Navigate to target section and tab
@@ -190,12 +291,14 @@ export default function SearchBar() {
         </button>
       </div>
 
-      {/* 2. Search Results Dropdown Popover */}
-      {isOpen && (
+      {/* 2. Search Results Dropdown Popover via React Portal directly into body */}
+      {isOpen && typeof document !== 'undefined' && createPortal(
         <div
-          className="search-dropdown-menu"
+          ref={dropdownRef}
+          className="search-dropdown-menu search-portal-dropdown"
           id="search-results-dropdown"
           role="listbox"
+          style={dropdownStyle}
         >
           {results.length > 0 ? (
             <>
@@ -254,7 +357,8 @@ export default function SearchBar() {
               </span>
             </div>
           )}
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

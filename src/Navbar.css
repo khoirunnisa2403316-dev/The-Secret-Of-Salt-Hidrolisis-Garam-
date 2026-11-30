@@ -154,16 +154,6 @@
   border-radius: 6px;
 }
 
-.header-search-wrap .search-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  left: auto;
-  width: 400px;
-  max-width: calc(100vw - 24px);
-  z-index: 150;
-}
-
 /* Tur Fitur Normal Header Button */
 .header-tour-btn {
   display: inline-flex;
@@ -298,43 +288,6 @@
     font-size: 0.65rem;
   }
 
-  /* Dropdown framed safely within viewport on mobile */
-  .header-search-wrap .search-dropdown-menu {
-    position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 64px);
-    left: 12px;
-    right: 12px;
-    width: auto;
-    max-width: calc(100vw - 24px);
-    max-height: min(440px, calc(100dvh - 78px));
-    margin: 0;
-    z-index: 999;
-    border-radius: 16px;
-    box-shadow: 0 16px 40px -4px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(226, 232, 240, 0.95);
-  }
-
-  .header-search-wrap .search-results-list {
-    max-height: min(320px, calc(100dvh - 175px));
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .header-search-wrap .search-item-title-row {
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-
-  .header-search-wrap .search-item-title {
-    font-size: 0.88rem;
-    white-space: normal;
-    word-break: break-word;
-  }
-
-  .header-search-wrap .search-item-desc {
-    font-size: 0.74rem;
-    line-height: 1.35;
-  }
-
   .header-tour-btn {
     padding: 5px 10px 5px 6px;
     gap: 6px;
@@ -391,18 +344,6 @@
     height: 14px;
   }
 
-  .header-search-wrap .search-dropdown-menu {
-    top: calc(env(safe-area-inset-top, 0px) + 60px);
-    left: 10px;
-    right: 10px;
-    max-width: calc(100vw - 20px);
-    max-height: min(420px, calc(100dvh - 72px));
-  }
-
-  .header-search-wrap .search-results-list {
-    max-height: min(300px, calc(100dvh - 165px));
-  }
-
   .header-tour-btn {
     padding: 4px 7px 4px 5px;
     gap: 4px;
@@ -420,15 +361,6 @@
 
   .mobile-bar-hamburger span {
     width: 16px;
-  }
-}
-
-@media (max-width: 380px) {
-  .header-search-wrap .search-dropdown-menu {
-    top: calc(env(safe-area-inset-top, 0px) + 58px);
-    left: 8px;
-    right: 8px;
-    max-width: calc(100vw - 16px);
   }
 }
 
