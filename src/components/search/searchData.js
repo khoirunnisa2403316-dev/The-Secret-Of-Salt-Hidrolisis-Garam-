@@ -10,7 +10,7 @@ export const searchDatabase = [
     category: 'Konsep Fundamental',
     categoryIcon: '💡',
     description: 'Reaksi kimia antara ion-ion garam dengan molekul air yang memecah ikatan H-OH dan menghasilkan ion H₃O⁺ atau OH⁻ bebas.',
-    keywords: ['konsep', 'hidrolisis', 'garam', 'pengertian', 'definisi', 'apa itu hidrolisis', 'arti hidrolisis', 'molekul air', 'reaksi kimia'],
+    keywords: ['konsep', 'hidrolisis', 'garam', 'pengertian', 'definisi', 'apa itu hidrolisis', 'arti hidrolisis', 'molekul air', 'reaksi kimia', 'netralisasi', 'reaksi netralisasi'],
     target: { type: 'tab', tab: 'konsep', elementId: 'materi-hidrolisis' }
   },
   {
@@ -100,7 +100,7 @@ export const searchDatabase = [
     category: 'Rumus & Perhitungan',
     categoryIcon: '📊',
     description: 'Perhitungan pH = -log[H⁺] atau pH = 14 - pOH. Perhatikan valensi ion garam seperti (NH₄)₂SO₄ dengan [NH₄⁺] = 2 × Molaritas.',
-    keywords: ['rumus ph', 'hitung ph', 'perhitungan ph', 'poh', 'valensi', 'koefisien', 'konsentrasi ion', 'molaritas', 'rumus dan perhitungan ph'],
+    keywords: ['rumus ph', 'hitung ph', 'perhitungan ph', 'poh', 'valensi', 'koefisien', 'konsentrasi', 'konsentrasi ion', 'molaritas', 'rumus dan perhitungan ph'],
     target: { type: 'tab', tab: 'rumus', elementId: 'materi-hidrolisis' }
   },
   {

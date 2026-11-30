@@ -523,3 +523,390 @@
     padding: 0.4rem 0.65rem;
   }
 }
+
+/* ==========================================================================
+   4. MOBILE SEARCH MODAL FULL OVERLAY (Reference Screenshot Design)
+   ========================================================================== */
+.search-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: searchModalFadeIn 0.22s ease-out;
+  box-sizing: border-box;
+}
+
+@keyframes searchModalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.search-modal-card {
+  background: #ffffff;
+  border-radius: 26px;
+  width: 100%;
+  max-width: 440px;
+  height: 82vh;
+  max-height: 680px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.3), 0 8px 20px -4px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  animation: searchModalScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+@keyframes searchModalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Modal Header: Judul & Tombol Tutup (X) */
+.search-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 22px 14px 22px;
+  flex-shrink: 0;
+}
+
+.search-modal-title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -0.02em;
+}
+
+.search-modal-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+
+.search-modal-close-btn:hover,
+.search-modal-close-btn:active {
+  background: #e2e8f0;
+  color: #0f172a;
+  transform: scale(1.05);
+}
+
+/* Kolom Pencarian Modal */
+.search-modal-input-wrap {
+  padding: 0 22px 14px 22px;
+  flex-shrink: 0;
+}
+
+.search-modal-input-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 11px 14px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.search-modal-input-box:focus-within {
+  border-color: var(--color-fresh-teal, #20b8aa);
+  box-shadow: 0 0 0 3px rgba(32, 184, 170, 0.16);
+}
+
+.search-modal-search-icon {
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.search-modal-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #1e293b;
+}
+
+.search-modal-input::placeholder {
+  color: #94a3b8;
+  font-size: 0.88rem;
+}
+
+.search-modal-clear-btn {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  font-size: 0.72rem;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.search-modal-clear-btn:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+/* Daftar Hasil Pencarian Vertikal */
+.search-modal-results-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 22px 16px 22px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.search-modal-results-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.search-modal-results-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.search-modal-results-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* Item Hasil Pencarian */
+.search-modal-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 2px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background-color 0.15s ease;
+  user-select: none;
+}
+
+.search-modal-item:last-child {
+  border-bottom: none;
+}
+
+.search-modal-item:hover,
+.search-modal-item:active {
+  background-color: rgba(32, 184, 170, 0.06);
+}
+
+.search-modal-item-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e8f5e9; /* Pale sage / mint matching reference screenshot */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.search-modal-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-modal-item-title {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 4px 0;
+  line-height: 1.35;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.search-modal-item-desc {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.45;
+  white-space: normal;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.search-modal-item-arrow {
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-left: 4px;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.search-modal-item:hover .search-modal-item-arrow,
+.search-modal-item:active .search-modal-item-arrow {
+  color: var(--color-fresh-teal, #20b8aa);
+  transform: translateX(2px);
+}
+
+/* Empty State Modal */
+.search-modal-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  gap: 8px;
+}
+
+.search-modal-empty-icon {
+  font-size: 2.5rem;
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+
+.search-modal-empty-msg {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.search-modal-empty-sub {
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.45;
+  max-width: 280px;
+}
+
+/* Penyesuaian responsif layar HP 360px–380px */
+@media (max-width: 380px) {
+  .search-modal-backdrop {
+    padding: 14px;
+  }
+
+  .search-modal-card {
+    height: 85vh;
+    border-radius: 20px;
+  }
+
+  .search-modal-header {
+    padding: 16px 16px 10px 16px;
+  }
+
+  .search-modal-title {
+    font-size: 1.2rem;
+  }
+
+  .search-modal-input-wrap {
+    padding: 0 16px 12px 16px;
+  }
+
+  .search-modal-input-box {
+    padding: 9px 12px;
+  }
+
+  .search-modal-input {
+    font-size: 0.86rem;
+  }
+
+  .search-modal-input::placeholder {
+    font-size: 0.8rem;
+  }
+
+  .search-modal-results-list {
+    padding: 0 16px 14px 16px;
+  }
+
+  .search-modal-item {
+    gap: 10px;
+    padding: 12px 0;
+  }
+
+  .search-modal-item-icon-box {
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+  }
+
+  .search-modal-item-title {
+    font-size: 0.88rem;
+  }
+
+  .search-modal-item-desc {
+    font-size: 0.76rem;
+  }
+}
+
+/* ==========================================================================
+   5. BREAKPOINT GUARDS: MOBILE/TABLET (<= 900px) vs DESKTOP (>= 901px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* Strictly disable and eliminate the old dropdown menu on mobile & tablet */
+  .search-dropdown-menu,
+  .search-portal-dropdown,
+  .header-search-wrap .search-dropdown-menu {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .search-input-wrapper {
+    cursor: pointer;
+  }
+}
+
+@media (min-width: 901px) {
+  /* Strictly hide mobile search modal overlay on desktop */
+  .search-modal-backdrop {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
