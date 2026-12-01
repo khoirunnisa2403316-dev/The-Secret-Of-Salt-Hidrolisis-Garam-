@@ -383,10 +383,10 @@
 }
 
 /* ==========================================================================
-   3. RESPONSIVE DESIGN (TABLET & MOBILE <= 900px)
+   3. RESPONSIVE DESIGN (MOBILE <= 768px)
    Disables old dropdown and styles Mobile Search Modal Full Overlay
    ========================================================================== */
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .search-bar-root {
     width: 100%;
     max-width: 100%;
@@ -686,8 +686,9 @@
 }
 
 .search-modal-item:hover,
-.search-modal-item:active {
-  background-color: rgba(32, 184, 170, 0.06);
+.search-modal-item:active,
+.search-modal-item.selected {
+  background-color: rgba(32, 184, 170, 0.08);
 }
 
 .search-modal-item-icon-box {
@@ -862,8 +863,37 @@
   }
 }
 
-/* Desktop Guard (>= 901px): Strictly hide mobile search modal */
-@media (min-width: 901px) {
+@media (max-width: 360px) {
+  .search-modal-card {
+    width: calc(100% - 20px);
+    height: 85vh;
+    height: 85dvh;
+    max-height: 85vh;
+    max-height: 85dvh;
+    border-radius: 18px;
+  }
+
+  .search-modal-header {
+    padding: 14px 14px 8px 14px;
+  }
+
+  .search-modal-input-wrap {
+    padding: 0 14px 10px 14px;
+  }
+
+  .search-modal-results-list {
+    padding: 0 14px 12px 14px;
+  }
+
+  .search-modal-item-icon-box {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Desktop Guard (>= 769px): Strictly hide mobile search modal */
+@media (min-width: 769px) {
   .search-modal-backdrop {
     display: none !important;
     visibility: hidden !important;

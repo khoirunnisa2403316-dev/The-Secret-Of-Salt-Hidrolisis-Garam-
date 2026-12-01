@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { searchContent, searchDatabase } from './searchData';
 import './SearchBar.css';
 
-const MOBILE_BREAKPOINT = 900;
+const MOBILE_BREAKPOINT = 768;
 
 export default function SearchBar() {
   const [query, setQuery] = useState('');
@@ -12,7 +12,7 @@ export default function SearchBar() {
   const [mobileModalOpen, setMobileModalOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(() => {
     if (typeof window !== 'undefined') {
-      return window.innerWidth <= MOBILE_BREAKPOINT;
+      return window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`).matches;
     }
     return false;
   });
@@ -34,10 +34,11 @@ export default function SearchBar() {
   const dropdownRef = useRef(null);
   const modalInputRef = useRef(null);
 
-  // Track viewport width to switch cleanly between mobile/tablet modal (<=900px) and desktop dropdown (>=901px)
+  // Sync mobile state with CSS media query (max-width: 768px)
   useEffect(() => {
-    const handleResize = () => {
-      const mobile = window.innerWidth <= MOBILE_BREAKPOINT;
+    const mq = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
+    const syncViewport = () => {
+      const mobile = mq.matches;
       setIsMobile(mobile);
       if (mobile) {
         setIsOpen(false);
@@ -46,8 +47,13 @@ export default function SearchBar() {
       }
     };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    syncViewport();
+    mq.addEventListener('change', syncViewport);
+    window.addEventListener('resize', syncViewport);
+    return () => {
+      mq.removeEventListener('change', syncViewport);
+      window.removeEventListener('resize', syncViewport);
+    };
   }, []);
 
   // Compute search results directly using useMemo
@@ -266,7 +272,7 @@ export default function SearchBar() {
     inputRef.current?.focus();
   };
 
-  // Trigger mobile search modal on tap/click/focus when viewport <= 900px
+  // Trigger mobile search modal on tap/click/focus when viewport <= 768px
   const handleOpenMobileModal = (e) => {
     if (window.innerWidth <= MOBILE_BREAKPOINT) {
       if (e) {
@@ -274,8 +280,34 @@ export default function SearchBar() {
         e.stopPropagation();
       }
       setIsOpen(false);
+      setSelectedIndex(0);
       setMobileModalOpen(true);
       inputRef.current?.blur();
+    }
+  };
+
+  // Keyboard navigation inside the mobile modal input
+  const handleModalKeyDown = (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelectedIndex((prev) =>
+        modalDisplayResults.length > 0 ? (prev + 1) % modalDisplayResults.length : 0
+      );
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelectedIndex((prev) =>
+        modalDisplayResults.length > 0
+          ? (prev - 1 + modalDisplayResults.length) % modalDisplayResults.length
+          : 0
+      );
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (modalDisplayResults.length > 0 && modalDisplayResults[selectedIndex]) {
+        handleSelectResult(modalDisplayResults[selectedIndex]);
+      }
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      setMobileModalOpen(false);
     }
   };
 
@@ -317,11 +349,15 @@ export default function SearchBar() {
             }
           }}
           onChange={(e) => {
-            if (window.innerWidth <= MOBILE_BREAKPOINT) return;
             const val = e.target.value;
             setQuery(val);
-            setIsOpen(val.trim().length > 0);
             setSelectedIndex(0);
+            if (window.innerWidth <= MOBILE_BREAKPOINT) {
+              setIsOpen(false);
+              setMobileModalOpen(true);
+              return;
+            }
+            setIsOpen(val.trim().length > 0);
           }}
           onKeyDown={handleInputKeyDown}
           aria-label="Cari konsep atau materi"
@@ -436,7 +472,7 @@ export default function SearchBar() {
         document.body
       )}
 
-      {/* 3. Mobile & Tablet Search Modal Full Overlay (<= 900px) */}
+      {/* 3. Mobile Search Modal Full Overlay (<= 768px) */}
       {isMobile && mobileModalOpen && typeof document !== 'undefined' && createPortal(
         <div
           className="search-modal-backdrop"
@@ -451,10 +487,10 @@ export default function SearchBar() {
           aria-labelledby="search-modal-title"
         >
           <div className="search-modal-card">
-            {/* Header Modal: Judul "Temukan Konsep" & Tombol X */}
+            {/* Header Modal: Judul "Temukan konsep" & Tombol X */}
             <div className="search-modal-header">
               <h2 id="search-modal-title" className="search-modal-title">
-                Temukan Konsep
+                Temukan konsep
               </h2>
               <button
                 type="button"
@@ -502,7 +538,11 @@ export default function SearchBar() {
                   className="search-modal-input"
                   placeholder="Coba: pH, konsentrasi, netralisasi..."
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setSelectedIndex(0);
+                  }}
+                  onKeyDown={handleModalKeyDown}
                   aria-label="Cari konsep atau materi kimia"
                   autoComplete="off"
                   autoCorrect="off"
@@ -514,6 +554,7 @@ export default function SearchBar() {
                     className="search-modal-clear-btn"
                     onClick={() => {
                       setQuery('');
+                      setSelectedIndex(0);
                       modalInputRef.current?.focus();
                     }}
                     aria-label="Hapus kata kunci pencarian"
@@ -527,13 +568,16 @@ export default function SearchBar() {
             {/* Daftar Hasil Pencarian Vertikal */}
             <div className="search-modal-results-list" role="listbox" aria-label="Hasil pencarian materi">
               {modalDisplayResults.length > 0 ? (
-                modalDisplayResults.map((item) => (
+                modalDisplayResults.map((item, idx) => {
+                  const isSelected = idx === selectedIndex;
+                  return (
                   <div
                     key={item.id}
-                    className="search-modal-item"
+                    className={`search-modal-item ${isSelected ? 'selected' : ''}`}
                     onClick={() => handleSelectResult(item)}
+                    onMouseEnter={() => setSelectedIndex(idx)}
                     role="option"
-                    aria-selected="false"
+                    aria-selected={isSelected}
                     tabIndex={0}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
@@ -569,7 +613,8 @@ export default function SearchBar() {
                       </svg>
                     </div>
                   </div>
-                ))
+                  );
+                })
               ) : (
                 <div className="search-modal-empty-state">
                   <span className="search-modal-empty-icon" aria-hidden="true">
